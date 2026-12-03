@@ -737,7 +737,7 @@ Tulis analisis dalam Bahasa Melayu (4-5 ayat) berdasarkan HANYA data di atas. JA
         client = Groq(api_key=GROQ_API_KEY, timeout=15.0)
         resp = client.chat.completions.create(
             messages=[{"role": "user", "content": prompt}],
-            model="llama-3.3-70b-versatile", max_tokens=450, temperature=0.2,
+            model="openai/gpt-oss-120b", max_tokens=450, temperature=0.2,
         )
         analysis = resp.choices[0].message.content.strip()
     except Exception as e:
@@ -781,7 +781,7 @@ SEBAB: <ayat>"""
         client = Groq(api_key=GROQ_API_KEY, timeout=10.0)
         resp = client.chat.completions.create(
             messages=[{"role": "user", "content": prompt}],
-            model="llama-3.3-70b-versatile", max_tokens=120, temperature=0.2,
+            model="openai/gpt-oss-120b", max_tokens=120, temperature=0.2,
         )
         text = resp.choices[0].message.content.strip()
         conf = 50
@@ -2015,7 +2015,7 @@ JANGAN reka maklumat tambahan. Hanya ulas berdasarkan ciri yang diberikan."""
     try:
         import httpx
         async with httpx.AsyncClient(timeout=20) as hx:
-            resp = await hx.post("https://api.groq.com/openai/v1/chat/completions", headers={"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"}, json={"model": "llama-3.1-8b-instant", "messages": [{"role": "user", "content": prompt}], "max_tokens": 500, "temperature": 0.3})
+            resp = await hx.post("https://api.groq.com/openai/v1/chat/completions", headers={"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"}, json={"model": "openai/gpt-oss-20b", "messages": [{"role": "user", "content": prompt}], "max_tokens": 500, "temperature": 0.3})
         data = resp.json()
         if "choices" in data and data["choices"]:
             return {"commentary": data["choices"][0]["message"]["content"]}
@@ -2370,7 +2370,7 @@ KEYAKINAN: <angka>
 PENERANGAN: <ayat>
 WARNA: <R>,<G>,<B>"""
         resp = client.chat.completions.create(
-            model="llama-3.2-11b-vision-preview",
+            model="meta-llama/llama-4-scout-17b-16e-instruct",
             messages=[{
                 "role": "user",
                 "content": [
@@ -3164,7 +3164,7 @@ Arahan jawapan:
 - Ringkas tetapi berguna; maksimum 5 ayat kecuali pengguna minta perincian.
 """
             resp = client.chat.completions.create(
-                model="llama-3.3-70b-versatile",
+                model="openai/gpt-oss-120b",
                 messages=[{"role": "user", "content": prompt}],
                 max_tokens=450, temperature=0.2,
             )
